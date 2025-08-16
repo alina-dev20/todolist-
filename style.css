@@ -1,0 +1,229 @@
+/* ---------- Design tokens ---------- */
+:root {
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(17, 24, 28, .08);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Be Vietnam Pro", Arial, Helvetica, sans-serif;
+  
+    /* khaki (по умолчанию) */
+    --bg: #EAE6C9;          /* фон страницы (khaki) */
+    --surface: #FFFFFF;     /* карточки/контейнер остаются белыми */
+    --text: #1A1C1F;
+    --muted: #6F6B58;
+    --border: #DCD7BC;
+    --accent: #6a6749;      /* кнопки */
+    --accent-contrast: #141414; 
+  }
+  
+  html[data-theme="light"] {
+    --bg: #F7F9FC;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --accent: #3B82F6;         
+    --accent-contrast: #FFFFFF;
+  }
+  
+  html[data-theme="dark"] {
+    --bg: #0B0D10;
+    --surface: #111418;
+    --text: #E6E8EC;
+    --muted: #9AA4B2;
+    --border: #1F242B;
+    --accent: #CDBE91;      
+    --accent-contrast: #141414;
+  }
+  
+  /* ---------- Reset ---------- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  img { max-width: 100%; height: auto; display: block; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; }
+  ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  
+  /* ---------- Layout ---------- */
+  html, body { height: 100%; }
+  body {
+    font: 16px/1.55 var(--font);
+    color: var(--text);
+    background: var(--bg);
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  
+  .container {
+    width: min(720px, 100%);
+    margin-inline: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow);
+    padding: clamp(16px, 4vw, 28px);
+  }
+  
+  #header { display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .heading h1 {
+    font-weight: 800;
+    letter-spacing: .2px;
+    font-size: clamp(28px, 6.5vw, 40px);
+  }
+  
+  /* Theme switcher (3 кружка) */
+  .theme-switcher {
+    position: fixed;
+    top: 14px; left: 14px;
+    display: flex; gap: 10px;
+    z-index: 10;
+  }
+  .dot {
+    width: 14px; height: 14px; border-radius: 999px;
+    border: 2px solid rgba(0,0,0,.2);
+    outline-offset: 4px;
+    position: relative;
+  }
+  .dot::after { /* увеличиваем тач-зону до 40px */
+    content: "";
+    position: absolute; inset: -13px;
+  }
+  .dot--khaki { 
+    background: #8E8B66; 
+}
+  .dot--light { 
+    background: #FFFFFF; 
+    border-color: rgba(0,0,0,.25); 
+}
+  .dot--dark { 
+    background: #0B0D10; 
+    border-color: rgba(255,255,255,.25); 
+}
+  .dot:focus-visible { 
+    outline: 3px solid var(--accent); 
+}
+  
+  /* Form  */
+  #todo-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin: 16px 0 8px;
+  }
+  #todo-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: color-mix(in oklab, var(--surface), var(--text) 2%);
+    color: var(--text);
+    font-size: 16px; /* iOS: без авто-зума */
+  }
+  #todo-input::placeholder { 
+    color: var(--muted); 
+}
+  #todo-input:focus { 
+    outline: 3px solid color-mix(in oklab, var(--accent), white 65%); 
+    outline-offset: 1px; 
+}
+  
+  #input-button {
+    padding: 14px 18px;
+    min-width: 92px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 700;
+  }
+  #input-button:hover { 
+    filter: brightness(1.02); 
+    transform: translateY(-1px); 
+}
+  #input-button:active { 
+    transform: translateY(0); 
+}
+  
+  /* List */
+  h2 { font-size: clamp(18px, 4.5vw, 20px); 
+    font-weight: 800; 
+    margin: 8px 0 6px; 
+    color: var(--muted); 
+}
+  
+  #list-container { 
+    margin-top: 8px; 
+    display: grid; 
+    gap: 8px; 
+}
+  
+  .todo-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  
+  .todo-item input[type="checkbox"] {
+    width: 20px; height: 20px;
+    accent-color: var(--accent);
+  }
+  
+  .todo-text {
+    color: var(--text);
+    word-break: break-word;
+  }
+  
+  .todo-item.completed .todo-text {
+    color: color-mix(in oklab, var(--text), white 55%);
+    text-decoration: line-through;
+  }
+  
+  .todo-del {
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--muted);
+  }
+  .todo-del:hover { 
+    background: color-mix(in oklab, var(--surface), var(--text) 6%); 
+    color: var(--text); 
+}
+  hr { 
+    border: none; 
+    height: 1px; 
+    background: var(--border); 
+    margin: 16px 0; 
+}
+  .counter-container { 
+    text-align: center; 
+    color: var(--muted); 
+    font-weight: 700; 
+}
+  #task-counter span { 
+    color: var(--text); 
+}
+  @media (max-width: 560px) {
+    .container { 
+        padding: 16px; 
+    }
+    #todo-form { 
+        grid-template-columns: 1fr; 
+    }
+    #input-button { 
+        width: 100%; 
+    }
+  }
+
+  :focus-visible { 
+    outline: 3px solid var(--accent); outline-offset: 2px; 
+}
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @supports not (color-mix: in oklab, red, blue) { /* фолбэк */
+    #todo-input:focus { 
+        outline-color: var(--accent); 
+    }
+    .todo-del:hover { 
+        background: rgba(0,0,0,.06); 
+    }
+  }
+  

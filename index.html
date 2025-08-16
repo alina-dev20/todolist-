@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="khaki">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 3 кружка для смены темы -->
+  <div class="theme-switcher" aria-label="Theme switcher">
+    <button class="dot dot--khaki"  data-theme="khaki"  aria-label="Khaki theme"></button>
+    <button class="dot dot--light"  data-theme="light"  aria-label="Light theme"></button>
+    <button class="dot dot--dark"   data-theme="dark"   aria-label="Dark theme"></button>
+  </div>
+
+  <main id="todo-container" class="container">
+    <header id="header">
+      <div class="heading"><h1>To-Do</h1></div>
+    </header>
+
+    <form id="todo-form" autocomplete="off">
+      <input id="todo-input" type="text" placeholder="Add a task…" />
+      <button id="input-button" type="submit">Add</button>
+    </form>
+
+    <h2>List of tasks</h2>
+    <ul id="list-container" aria-live="polite"></ul>
+
+    <hr />
+    <div class="counter-container">
+      <div id="task-counter">
+        Completed: <span id="completed-counter">0</span> |
+        Uncompleted: <span id="uncompleted-counter">0</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
